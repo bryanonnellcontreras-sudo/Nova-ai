@@ -1,90 +1,63 @@
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA AI</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0b1020;
- color:white;
- padding:25px 16px;
-}
-header{text-align:center;padding:35px 0}
-.logo{font-size:35px;font-weight:bold;color:#a78bfa}
-h1{font-size:30px}
-p{color:#aab2c5;line-height:1.6}
-main{max-width:600px;margin:auto}
-textarea{
- width:100%;height:130px;padding:16px;
- border-radius:14px;border:1px solid #343d58;
- background:#151d32;color:white;font-size:16px;
-}
-button{
- width:100%;padding:16px;margin-top:14px;
- border:0;border-radius:12px;
- background:#8055e8;color:white;
- font-size:16px;font-weight:bold;
-}
-#result{
- display:none;margin-top:25px;padding:20px;
- background:#151d32;border-radius:14px;
- line-height:1.7;
-}
-footer{text-align:center;margin-top:45px;color:#7d879c}
-</style>
-</head>
-<body>
-<main>
-<header>
-<div class="logo">NOVA</div>
-<p>YOUR IDEAS. YOUR NEXT MOVE.</p>
-<h1>Toda gran idea comienza aquí.</h1>
-<p>Transforma tus ideas en proyectos reales.</p>
-</header>
-
-<h3>¿Qué quieres construir?</h3>
-<textarea id="idea" placeholder="Escribe tu idea aquí..."></textarea>
-<button onclick="crearProyecto()">Desarrollar mi idea ↗</button>
-
-<section id="result">
-<h2>Tu proyecto NOVA</h2>
-<div id="plan"></div>
-</section>
-
-<footer>NOVA AI · Ideas into reality.</footer>
-</main>
-
 <script>
 function crearProyecto(){
- 
  const idea=document.getElementById("idea").value.trim();
+
  if(!idea){
   alert("Primero escribe tu idea.");
   return;
  }
+
+ let pasos=[];
+ const texto=idea.toLowerCase();
+
+ if(texto.includes("negocio") || texto.includes("vender") || texto.includes("tienda")){
+  pasos=[
+   "Define qué producto o servicio vas a vender.",
+   "Identifica quiénes serán tus clientes.",
+   "Investiga los precios y la competencia.",
+   "Calcula tus costos y posibles ganancias.",
+   "Prepara una estrategia para conseguir tus primeros clientes."
+  ];
+ } else if(texto.includes("app") || texto.includes("aplicación") || texto.includes("software")){
+  pasos=[
+   "Define qué problema resolverá tu aplicación.",
+   "Identifica a las personas que la utilizarán.",
+   "Diseña sus funciones principales.",
+   "Crea una primera versión sencilla.",
+   "Prueba la aplicación y corrige los errores."
+  ];
+ } else if(texto.includes("marca") || texto.includes("logo") || texto.includes("diseño")){
+  pasos=[
+   "Define la identidad de tu marca.",
+   "Investiga a tu público objetivo.",
+   "Elige colores y tipografías.",
+   "Diseña tu primera propuesta.",
+   "Presenta tu marca y recoge opiniones."
+  ];
+ } else {
+  pasos=[
+   "Define claramente el objetivo de tu idea.",
+   "Identifica qué recursos necesitas.",
+   "Investiga cómo puedes llevarla a cabo.",
+   "Divide el proyecto en tareas pequeñas.",
+   "Prueba tu primera versión y mejórala."
+  ];
+ }
+
  document.getElementById("plan").innerHTML=
  `<p><b>Tu idea:</b> ${seguro(idea)}</p>
- <h3>Primeros pasos</h3>
- <ol>
- <li>Define claramente tu objetivo.</li>
- <li>Identifica qué necesitas para comenzar.</li>
- <li>Divide tu proyecto en pequeñas tareas.</li>
- <li>Construye una primera versión.</li>
- <li>Prueba y mejora tu proyecto.</li>
- </ol>
- <p>¡Ya tienes una ruta inicial para comenzar!</p>`;
+ <h3>Plan de desarrollo personalizado</h3>
+ <ol>${pasos.map(paso=>`<li>${seguro(paso)}</li>`).join("")}</ol>
+ <p>¡Tu idea ya tiene una ruta inicial!</p>`;
+
  document.getElementById("result").style.display="block";
 }
+
 function seguro(texto){
  const div=document.createElement("div");
  div.textContent=texto;
  return div.innerHTML;
 }
 </script>
-</body>
-</html>
+
