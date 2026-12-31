@@ -1,62 +1,409 @@
-<script>
-function crearProyecto(){
- const idea=document.getElementById("idea").value.trim();
 
- if(!idea){
-  alert("Primero escribe tu idea.");
-  return;
- }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101024">
+  <title>NOVA-ai | Crea tus proyectos</title>
 
- let pasos=[];
- const texto=idea.toLowerCase();
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
- if(texto.includes("negocio") || texto.includes("vender") || texto.includes("tienda")){
-  pasos=[
-   "Define qué producto o servicio vas a vender.",
-   "Identifica quiénes serán tus clientes.",
-   "Investiga los precios y la competencia.",
-   "Calcula tus costos y posibles ganancias.",
-   "Prepara una estrategia para conseguir tus primeros clientes."
-  ];
- } else if(texto.includes("app") || texto.includes("aplicación") || texto.includes("software")){
-  pasos=[
-   "Define qué problema resolverá tu aplicación.",
-   "Identifica a las personas que la utilizarán.",
-   "Diseña sus funciones principales.",
-   "Crea una primera versión sencilla.",
-   "Prueba la aplicación y corrige los errores."
-  ];
- } else if(texto.includes("marca") || texto.includes("logo") || texto.includes("diseño")){
-  pasos=[
-   "Define la identidad de tu marca.",
-   "Investiga a tu público objetivo.",
-   "Elige colores y tipografías.",
-   "Diseña tu primera propuesta.",
-   "Presenta tu marca y recoge opiniones."
-  ];
- } else {
-  pasos=[
-   "Define claramente el objetivo de tu idea.",
-   "Identifica qué recursos necesitas.",
-   "Investiga cómo puedes llevarla a cabo.",
-   "Divide el proyecto en tareas pequeñas.",
-   "Prueba tu primera versión y mejórala."
-  ];
- }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101024, #211044);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 25px 15px;
+    }
 
- document.getElementById("plan").innerHTML=
- `<p><b>Tu idea:</b> ${seguro(idea)}</p>
- <h3>Plan de desarrollo personalizado</h3>
- <ol>${pasos.map(paso=>`<li>${seguro(paso)}</li>`).join("")}</ol>
- <p>¡Tu idea ya tiene una ruta inicial!</p>`;
+    .container {
+      width: 100%;
+      max-width: 750px;
+      margin: 35px auto;
+    }
 
- document.getElementById("result").style.display="block";
-}
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
 
-function seguro(texto){
- const div=document.createElement("div");
- div.textContent=texto;
- return div.innerHTML;
-}
-</script>
+    .logo {
+      font-size: 38px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #b99aff;
+    }
 
+    .subtitle {
+      color: #c9c2dc;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(190,160,255,0.2);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: #c9c2dc;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 125px;
+      resize: vertical;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #6f56a5;
+      background: #17152b;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #b99aff;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+      background: linear-gradient(90deg, #8055dc, #a77af5);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .secondary {
+      background: #30264a;
+      border: 1px solid #7558a8;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      border-radius: 15px;
+      background: rgba(15,12,30,0.75);
+      border: 1px solid #7355a8;
+    }
+
+    #result h3 {
+      color: #c7aaff;
+      margin-bottom: 15px;
+    }
+
+    #plan p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    #plan ol {
+      padding-left: 22px;
+      line-height: 1.7;
+    }
+
+    #plan li {
+      margin-bottom: 10px;
+    }
+
+    .tip {
+      margin-top: 18px;
+      padding: 13px;
+      background: rgba(145,105,220,0.13);
+      border-radius: 10px;
+      color: #d9c9ff;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: #9389aa;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div class="logo">NOVA-ai</div>
+      <p class="subtitle">Convierte tus ideas en proyectos.</p>
+    </header>
+
+    <section class="panel">
+      <h2>¿Qué quieres crear?</h2>
+
+      <p class="description">
+        Escribe tu idea y NOVA-ai organizará una ruta inicial
+        para ayudarte a desarrollarla.
+      </p>
+
+      <textarea
+        id="idea"
+        placeholder="Ejemplo: quiero crear un negocio de publicidad digital..."
+      ></textarea>
+
+      <button onclick="crearProyecto()">
+        Crear mi proyecto
+      </button>
+
+      <section id="result">
+        <h3>Tu plan de desarrollo</h3>
+        <div id="plan"></div>
+
+        <button class="secondary" onclick="copiarPlan()">
+          Copiar mi plan
+        </button>
+
+        <button class="secondary" onclick="nuevoProyecto()">
+          Crear otra idea
+        </button>
+      </section>
+    </section>
+
+    <footer>
+      NOVA-ai · Tu punto de partida para crear.
+    </footer>
+
+  </main>
+
+  <script>
+    function crearProyecto() {
+      const campo = document.getElementById("idea");
+      const idea = campo.value.trim();
+
+      if (!idea) {
+        alert("Primero escribe tu idea.");
+        campo.focus();
+        return;
+      }
+
+      const texto = idea.toLowerCase();
+      let categoria = "Proyecto general";
+      let pasos = [];
+      let consejo = "";
+
+      if (
+        texto.includes("negocio") ||
+        texto.includes("vender") ||
+        texto.includes("tienda") ||
+        texto.includes("empresa") ||
+        texto.includes("emprendimiento")
+      ) {
+        categoria = "Negocio y emprendimiento";
+
+        pasos = [
+          "Define exactamente qué producto o servicio vas a ofrecer.",
+          "Investiga quiénes podrían comprarlo y qué necesidades tienen.",
+          "Analiza los precios de la competencia y encuentra una propuesta diferente.",
+          "Calcula los costos, el precio de venta y la ganancia posible.",
+          "Organiza los recursos, proveedores y materiales necesarios.",
+          "Prepara una estrategia para conseguir tus primeros clientes.",
+          "Realiza una prueba pequeña antes de invertir más dinero.",
+          "Revisa los resultados y mejora lo que no esté funcionando."
+        ];
+
+        consejo = "Empieza con una prueba pequeña. No inviertas todo tu dinero sin comprobar primero que existe demanda.";
+
+      } else if (
+        texto.includes("app") ||
+        texto.includes("aplicación") ||
+        texto.includes("software") ||
+        texto.includes("programa") ||
+        texto.includes("web") ||
+        texto.includes("página")
+      ) {
+        categoria = "Tecnología y desarrollo";
+
+        pasos = [
+          "Identifica el problema concreto que quieres resolver.",
+          "Define quiénes utilizarán tu aplicación o página web.",
+          "Escribe las funciones indispensables de la primera versión.",
+          "Dibuja cómo se verá y cómo navegarán los usuarios.",
+          "Construye una primera versión sencilla y funcional.",
+          "Prueba cada función y registra los errores.",
+          "Corrige los problemas encontrados.",
+          "Presenta el proyecto a usuarios de prueba y recoge sus opiniones."
+        ];
+
+        consejo = "No intentes construir todas las funciones al principio. Primero crea una versión básica que realmente funcione.";
+
+      } else if (
+        texto.includes("marca") ||
+        texto.includes("logo") ||
+        texto.includes("diseño") ||
+        texto.includes("publicidad") ||
+        texto.includes("edición") ||
+        texto.includes("editar")
+      ) {
+        categoria = "Diseño y creatividad";
+
+        pasos = [
+          "Define qué quieres comunicar con tu proyecto.",
+          "Identifica al público al que deseas llegar.",
+          "Investiga estilos visuales que conecten con ese público.",
+          "Selecciona una paleta de colores y tipografías coherentes.",
+          "Crea una primera propuesta visual.",
+          "Revisa la composición, legibilidad y calidad del diseño.",
+          "Muestra el resultado a otras personas y solicita opiniones.",
+          "Mejora la propuesta y prepara una versión final."
+        ];
+
+        consejo = "Un diseño profesional no depende de llenarlo de elementos. La claridad, la coherencia y los detalles importan.";
+
+      } else if (
+        texto.includes("estudiar") ||
+        texto.includes("aprender") ||
+        texto.includes("curso") ||
+        texto.includes("educación") ||
+        texto.includes("escuela")
+      ) {
+        categoria = "Educación y aprendizaje";
+
+        pasos = [
+          "Define qué conocimiento o habilidad quieres desarrollar.",
+          "Divide el tema en contenidos pequeños y ordenados.",
+          "Busca materiales confiables para estudiar.",
+          "Establece un horario realista de aprendizaje.",
+          "Practica lo aprendido con ejercicios o proyectos.",
+          "Evalúa tus avances mediante pruebas.",
+          "Identifica tus dificultades y refuerza esos temas.",
+          "Aplica tus conocimientos en una actividad práctica."
+        ];
+
+        consejo = "Aprender no consiste solamente en leer. Practica, equivócate, corrige y vuelve a intentarlo.";
+
+      } else {
+        pasos = [
+          "Describe con claridad qué quieres conseguir.",
+          "Identifica qué problema, necesidad u oportunidad aborda tu idea.",
+          "Investiga proyectos parecidos y aprende de sus resultados.",
+          "Determina qué recursos, conocimientos y personas necesitas.",
+          "Divide el trabajo en tareas pequeñas y ordenadas.",
+          "Diseña una primera versión o prueba de tu idea.",
+          "Evalúa los resultados y detecta qué debes corregir.",
+          "Mejora el proyecto antes de ampliarlo."
+        ];
+
+        consejo = "Una idea se vuelve un proyecto cuando tiene objetivos claros, pasos concretos y seguimiento.";
+      }
+
+      const plan = document.getElementById("plan");
+
+      plan.replaceChildren();
+
+      const ideaTexto = document.createElement("p");
+      const ideaTitulo = document.createElement("strong");
+      ideaTitulo.textContent = "Tu idea: ";
+      ideaTexto.appendChild(ideaTitulo);
+      ideaTexto.appendChild(document.createTextNode(idea));
+      plan.appendChild(ideaTexto);
+
+      const categoriaTexto = document.createElement("p");
+      const categoriaTitulo = document.createElement("strong");
+      categoriaTitulo.textContent = "Área identificada: ";
+      categoriaTexto.appendChild(categoriaTitulo);
+      categoriaTexto.appendChild(document.createTextNode(categoria));
+      plan.appendChild(categoriaTexto);
+
+      const lista = document.createElement("ol");
+
+      pasos.forEach(function(paso) {
+        const elemento = document.createElement("li");
+        elemento.textContent = paso;
+        lista.appendChild(elemento);
+      });
+
+      plan.appendChild(lista);
+
+      const consejoTexto = document.createElement("div");
+      consejoTexto.className = "tip";
+      consejoTexto.textContent = "Consejo NOVA: " + consejo;
+      plan.appendChild(consejoTexto);
+
+      document.getElementById("result").style.display = "block";
+
+      document.getElementById("result").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+
+    function copiarPlan() {
+      const plan = document.getElementById("plan");
+      const texto = plan.innerText;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto)
+          .then(function() {
+            alert("¡Tu plan se copió correctamente!");
+          })
+          .catch(function() {
+            copiarAlternativo(texto);
+          });
+      } else {
+        copiarAlternativo(texto);
+      }
+    }
+
+    function copiarAlternativo(texto) {
+      const campo = document.createElement("textarea");
+      campo.value = texto;
+      campo.style.position = "fixed";
+      campo.style.opacity = "0";
+      document.body.appendChild(campo);
+      campo.select();
+
+      try {
+        document.execCommand("copy");
+        alert("¡Tu plan se copió correctamente!");
+      } catch (error) {
+        alert("No se pudo copiar automáticamente. Selecciona el texto del plan.");
+      }
+
+      campo.remove();
+    }
+
+    function nuevoProyecto() {
+      document.getElementById("idea").value = "";
+      document.getElementById("result").style.display = "none";
+      document.getElementById("idea").focus();
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+  </script>
+</body>
+</html>
